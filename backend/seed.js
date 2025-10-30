@@ -1,10 +1,10 @@
 // backend/seed.js
 
-const mongoose = require('mongoose');
-const Document = require('./models/Document');
-require('dotenv').config();
+import mongoose from 'mongoose';
+import Document from './models/Document.js'; // <-- Changed this
+import 'dotenv/config'; // <-- Changed this
+import { pipeline } from '@xenova/transformers'; // <-- Changed this
 
-// 1. Define our sample technical documents
 const sampleDocuments = [
   {
     title: "React Hooks: useState",
@@ -28,29 +28,42 @@ const sampleDocuments = [
   }
 ];
 
-// 2. Define the main function to seed the database
 const seedDB = async () => {
   try {
-    // Connect to MongoDB
+    console.log("Loading AI model for seeding... (This may take a moment)");
+    const extractor = await pipeline('feature-extraction', 'Xenova/all-MiniLM-L6-v2');
+    console.log("AI Model loaded.");
+
     await mongoose.connect(process.env.MONGO_URI);
     console.log("MongoDB connected for seeding...");
 
-    // Clear existing documents
     await Document.deleteMany({});
     console.log("Cleared existing documents.");
 
-    // Insert the sample documents
-    await Document.insertMany(sampleDocuments);
-    console.log("Sample documents inserted!");
+    console.log("Generating embeddings for sample documents...");
+    
+    for (const doc of sampleDocuments) {
+      const embedding = await extractor(doc.content, {
+        pooling: 'mean', normalize: true
+      });
+      const vectorArray = Array.from(embedding.data);
+      
+      const newDoc = new Document({
+        title: doc.title,
+        content: doc.content,
+        contentVector: vectorArray
+      });
+      await newDoc.save();
+    }
+
+    console.log("Sample documents with vectors inserted!");
 
   } catch (error) {
     console.error("Error seeding database:", error);
   } finally {
-    // Disconnect from the database
     await mongoose.connection.close();
     console.log("MongoDB connection closed.");
   }
 };
 
-// 3. Run the seed function
 seedDB();

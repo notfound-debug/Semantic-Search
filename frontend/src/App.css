@@ -1,55 +1,48 @@
-/* src/App.css */
-.App {
-  text-align: center;
-  font-family: Arial, sans-serif;
+/* --- ADD THIS TO THE BOTTOM of src/App.css --- */
+
+.divider {
+  width: 80%;
+  margin: 40px 0;
+  border-color: #444;
 }
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
-}
-form {
-  display: flex;
-  flex-direction: column;
-  gap: 15px;
+
+.search-container {
   width: 50%;
   max-width: 500px;
-}
-form div {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  gap: 20px;
+}
+
+.search-container form {
   width: 100%;
+  flex-direction: row;
+  gap: 10px;
 }
-label {
-  font-size: 0.8em;
-  margin-bottom: 5px;
+
+.search-container input {
+  flex-grow: 1; /* Make input take available space */
 }
-input, textarea {
+
+.results-container {
   width: 100%;
-  padding: 8px;
+  text-align: left;
+}
+
+.search-result {
+  background-color: #3b3f48;
+  border-radius: 8px;
+  padding: 15px;
+  margin-bottom: 10px;
+}
+
+.search-result h3 {
+  font-size: 0.9em;
+  margin-top: 0;
+  color: #61dafb;
+}
+
+.search-result p {
   font-size: 0.8em;
-  border: none;
-  border-radius: 4px;
-}
-textarea {
-  height: 100px;
-}
-button {
-  padding: 10px 15px;
-  font-size: 0.8em;
-  font-weight: bold;
-  color: white;
-  background-color: #61dafb;
-  border: none;
-  border-radius: 4px;
-  cursor: pointer;
-}
-button:hover {
-  background-color: #4fa8c4;
+  color: #eee;
 }
